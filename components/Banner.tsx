@@ -21,7 +21,7 @@ const Banner = () => {
       >
         Usama Jawad
         <span className="text-textDark mt-2 lgl:mt-4 text-2xl lgl:text-3xl">
-        Senior Software Engineer building scalable web applications
+        Full Stack Developer building scalable web applications
         </span>
       </motion.h1>
       <motion.p
@@ -30,7 +30,7 @@ const Banner = () => {
         transition={{ duration: 0.5, delay: 0.8 }}
         className="text-base md:max-w-[650px] text-textDark font-medium"
       >
-      Senior Software Engineer with 4+ years of full-stack experience, specializing in React, Next.js, Node.js, and Supabase. Strong background in building performant UIs, scalable backend services, API integrations, and cloud-based solutions.{" "}
+      Full Stack Developer with 5 years of experience building end-to-end web applications. Specializing in React.js, Next.js, Vue.js, Angular, Node.js, Express, NestJS, FastAPI, and PHP. Strong expertise in PostgreSQL, MySQL, MongoDB, Redis, GraphQL, REST APIs, and cloud platforms like AWS, GCP, and Vercel.{" "}
         {/* <a href="https://www.noormohammad.live/" target="_blank">
           {" "}
           <span className="text-textGreen inline-flex relative cursor-pointer h-7 overflow-x-hidden group">

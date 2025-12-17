@@ -14,11 +14,9 @@ const About = () => {
         <div className="w-full lgl:w-2/3 text-base text-textDark font-medium flex flex-col gap-4">
           <p>
           
-          Hello! I&apos;m Usama Jawad, a passionate Frontend Developer who enjoys creating meaningful, user-focused experiences on the internet. My journey in web development began in 2020 when I started experimenting with custom Tumblr themes. What began as simple curiosity, like building a custom reblog button quickly grew into a strong foundation in HTML and CSS, eventually shaping my career.
+          Hello! I&apos;m Usama Jawad, a Full Stack Developer with 5 years of experience building end-to-end web applications. My journey in web development began in 2020 when I started experimenting with custom Tumblr themes. What began as simple curiosity, like building a custom reblog button quickly grew into a strong foundation in HTML and CSS, eventually expanding to full-stack development.
 <br/>
-Today, I&apos;ve had the opportunity to work in software development agencies, contributing to diverse projects and collaborating with teams to deliver scalable, high-quality web applications. I&apos;m always eager to learn, grow, and explore modern technologies to build interfaces that are fast, accessible, and visually appealing.
-          
-          
+Today, I&apos;ve had the opportunity to work in software development agencies, contributing to diverse projects and collaborating with teams to deliver scalable, high-quality web applications. 
               </p>
           <p>
             Fast-forward to today, and I had the privilege of working at a 
@@ -30,13 +28,12 @@ Today, I&apos;ve had the opportunity to work in software development agencies, c
           </p>
         
           <p>Here are a few technologies I have been working with recently:</p>
-          <ul className="max-w-[450px] text-sm font-titleFont grid grid-cols-2 gap-2 mt-1">
-           
+          <ul className="max-w-[750px] text-sm font-titleFont grid grid-cols-2 md:grid-cols-4 gap-2 mt-1">
             <li className="flex items-center gap-2">
               <span className="text-textGreen">
                 <AiFillThunderbolt />
               </span>
-              React
+              React.js
             </li>
             <li className="flex items-center gap-2">
               <span className="text-textGreen">
@@ -48,36 +45,37 @@ Today, I&apos;ve had the opportunity to work in software development agencies, c
               <span className="text-textGreen">
                 <AiFillThunderbolt />
               </span>
+              Vue.js
+            </li>
+            <li className="flex items-center gap-2">
+              <span className="text-textGreen">
+                <AiFillThunderbolt />
+              </span>
+              Angular
+            </li>
+            <li className="flex items-center gap-2">
+              <span className="text-textGreen">
+                <AiFillThunderbolt />
+              </span>
               Tailwind CSS
             </li>
             <li className="flex items-center gap-2">
               <span className="text-textGreen">
                 <AiFillThunderbolt />
               </span>
-              JavaScript (ES6+)
+              Material UI
             </li>
             <li className="flex items-center gap-2">
               <span className="text-textGreen">
                 <AiFillThunderbolt />
               </span>
-            Material UI
+              shadcn/ui
             </li>
-            <li className="flex items-center gap-2">
-              <span className="text-textGreen">
-                <AiFillThunderbolt />
-              </span>
-BootStrap            </li>
             <li className="flex items-center gap-2">
               <span className="text-textGreen">
                 <AiFillThunderbolt />
               </span>
               Node.js
-            </li>
-            <li className="flex items-center gap-2">
-              <span className="text-textGreen">
-                <AiFillThunderbolt />
-              </span>
-              TypeScript
             </li>
             <li className="flex items-center gap-2">
               <span className="text-textGreen">
@@ -89,30 +87,98 @@ BootStrap            </li>
               <span className="text-textGreen">
                 <AiFillThunderbolt />
               </span>
+              NestJS
+            </li>
+            <li className="flex items-center gap-2">
+              <span className="text-textGreen">
+                <AiFillThunderbolt />
+              </span>
+              FastAPI
+            </li>
+            <li className="flex items-center gap-2">
+              <span className="text-textGreen">
+                <AiFillThunderbolt />
+              </span>
+              PHP
+            </li>
+            <li className="flex items-center gap-2">
+              <span className="text-textGreen">
+                <AiFillThunderbolt />
+              </span>
+              WordPress
+            </li>
+            <li className="flex items-center gap-2">
+              <span className="text-textGreen">
+                <AiFillThunderbolt />
+              </span>
+              GraphQL
+            </li>
+            <li className="flex items-center gap-2">
+              <span className="text-textGreen">
+                <AiFillThunderbolt />
+              </span>
+              REST APIs
+            </li>
+            <li className="flex items-center gap-2">
+              <span className="text-textGreen">
+                <AiFillThunderbolt />
+              </span>
+              PostgreSQL
+            </li>
+            <li className="flex items-center gap-2">
+              <span className="text-textGreen">
+                <AiFillThunderbolt />
+              </span>
+              MySQL
+            </li>
+            <li className="flex items-center gap-2">
+              <span className="text-textGreen">
+                <AiFillThunderbolt />
+              </span>
               MongoDB
             </li>
             <li className="flex items-center gap-2">
               <span className="text-textGreen">
                 <AiFillThunderbolt />
               </span>
-            My SQL
+              Redis
             </li>
             <li className="flex items-center gap-2">
               <span className="text-textGreen">
                 <AiFillThunderbolt />
               </span>
-Firebase           </li> 
-
-   <li className="flex items-center gap-2">
+              Prisma
+            </li>
+            <li className="flex items-center gap-2">
               <span className="text-textGreen">
                 <AiFillThunderbolt />
               </span>
-Supabase           </li> 
-   <li className="flex items-center gap-2">
+              TypeORM
+            </li>
+            <li className="flex items-center gap-2">
               <span className="text-textGreen">
                 <AiFillThunderbolt />
               </span>
-Postgre SQL           </li> 
+              AWS
+            </li>
+            <li className="flex items-center gap-2">
+              <span className="text-textGreen">
+                <AiFillThunderbolt />
+              </span>
+              GCP
+            </li>
+            <li className="flex items-center gap-2">
+              <span className="text-textGreen">
+                <AiFillThunderbolt />
+              </span>
+              Vercel
+            </li>
+            <li className="flex items-center gap-2">
+              <span className="text-textGreen">
+                <AiFillThunderbolt />
+              </span>
+              TypeScript
+            </li>
           </ul>
         </div>
         <div className="w-full lgl:w-1/3 h-80 relative group">
