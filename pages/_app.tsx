@@ -1,6 +1,12 @@
 import "@/styles/globals.css";
 import type { AppProps } from "next/app";
+import MouseBackground from "@/components/MouseBackground";
 
 export default function App({ Component, pageProps }: AppProps) {
-  return <Component {...pageProps} />;
+  return (
+    <>
+      <MouseBackground />
+      <Component {...pageProps} />
+    </>
+  );
 }
