@@ -24,7 +24,7 @@ const Banner = () => {
         >
           Usama Jawad
           <span className="text-textDark mt-2 lgl:mt-4 text-2xl lgl:text-3xl">
-            Full Stack Developer | React, Next.js, Node.js & NestJS
+          Full Stack Developer building scalable web applications
           </span>
         </motion.h1>
         <motion.p
