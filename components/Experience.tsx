@@ -55,7 +55,7 @@ const Experience = () => {
       id="experience"
       className=" mx-auto py-10 lgl:py-4 px-[5%] lg:px-[15%]"
     >
-      <SectionTitle title="Where I have Worked" titleNo="02" />
+      <SectionTitle title="Where I have Worked" titleNo="03" />
       <div className="w-full mt-10 flex flex-col md:flex-row gap-16">
         <ul className="md:w-[20rem] flex flex-col">
           <li
@@ -109,11 +109,21 @@ const Experience = () => {
             Amazon
           </li> */}
         </ul>
-        {workReactbd && <ReactBD />}
-        {workGoogle && <Google />}
-        {workApple && <Apple />}
-        {workSplash && <Splash />}
-        {workAmazon && <Amazon />}
+        <div className={workReactbd ? "w-full" : "hidden"}>
+          <ReactBD />
+        </div>
+        <div className={workGoogle ? "w-full" : "hidden"}>
+          <Google />
+        </div>
+        <div className={workApple ? "w-full" : "hidden"}>
+          <Apple />
+        </div>
+        <div className={workSplash ? "w-full" : "hidden"}>
+          <Splash />
+        </div>
+        <div className={workAmazon ? "w-full" : "hidden"}>
+          <Amazon />
+        </div>
       </div>
     </section>
   );

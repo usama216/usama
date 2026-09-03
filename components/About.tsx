@@ -14,7 +14,14 @@ const About = () => {
         <div className="w-full lgl:w-2/3 text-base text-textDark font-medium flex flex-col gap-4">
           <p>
           
-          Hello! I&apos;m Usama Jawad, a Full Stack Developer with 5 years of experience building end-to-end web applications. My journey in web development began in 2020 when I started experimenting with custom Tumblr themes. What began as simple curiosity, like building a custom reblog button quickly grew into a strong foundation in HTML and CSS, eventually expanding to full-stack development.
+          Hello! I&apos;m Usama Jawad, a Full Stack Developer with 5 years of
+          experience building end-to-end web applications. I help businesses
+          ship scalable products with React.js, Next.js, Node.js, NestJS, and
+          modern cloud stacks. My journey in web development began in 2020 when
+          I started experimenting with custom Tumblr themes. What began as
+          simple curiosity, like building a custom reblog button, quickly grew
+          into a strong foundation in HTML and CSS, eventually expanding to full
+          stack development.
 <br/>
 Today, I&apos;ve had the opportunity to work in software development agencies, contributing to diverse projects and collaborating with teams to deliver scalable, high-quality web applications. 
               </p>
@@ -187,7 +194,7 @@ Today, I&apos;ve had the opportunity to work in software development agencies, c
               <Image
                 className="rounded-lg object-cover"
                 src="/assets/images/profile.png"
-                alt="profileImg"
+                alt="Usama Jawad, Full Stack Developer"
                 fill
               />
               <div className="hidden lgl:inline-block absolute w-full h-80 rounded-md top-0 left-0 group-hover:bg-transparent duration-300"></div>

@@ -9,15 +9,22 @@ import LeftSide from "@/components/LeftSide";
 import Navbar from "@/components/Navbar";
 import Projects from "@/components/Projects";
 import RightSide from "@/components/RightSide";
-import Head from "next/head";
+import Services from "@/components/Services";
+import SeoHead from "@/components/SeoHead";
 import { motion } from "framer-motion";
-import Archive from "@/components/Archive";
+import {
+  faqJsonLd,
+  getSiteUrl,
+  personJsonLd,
+  professionalServiceJsonLd,
+  websiteJsonLd,
+} from "@/lib/seo";
 
 export default function Home() {
   const router = useRouter();
+  const siteUrl = getSiteUrl();
 
   useEffect(() => {
-    // Handle scroll to section when page loads with hash
     if (router.asPath.includes("#")) {
       const hash = router.asPath.split("#")[1];
       setTimeout(() => {
@@ -34,12 +41,16 @@ export default function Home() {
 
   return (
     <>
-      <Head>
-        <title>Usama Jawad</title>
-        <meta name="description" content="Usama Jawad Associate Software Engineer portfio." />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" href="/logo.png" />
-      </Head>
+      <SeoHead
+        path="/"
+        type="profile"
+        jsonLd={[
+          personJsonLd(siteUrl),
+          websiteJsonLd(siteUrl),
+          professionalServiceJsonLd(siteUrl),
+          faqJsonLd(),
+        ]}
+      />
       <main className="w-full h-screen font-bodyFont bg-bodyColor text-textLight  overflow-x-hidden overflow-y-scroll scrollbar scrollbar-track-textDark/20 scrollbar-thumb-textDark/60">
         <Navbar />
         <div className="w-full h-[88vh] xl:flex items-center gap-20 justify-between">
@@ -54,9 +65,9 @@ export default function Home() {
           <div className="h-[88vh] mx-auto p-4">
             <Banner />
             <About />
+            <Services />
             <Experience />
             <Projects />
-            {/* <Archive /> */}
             <Contact />
             <Footer />
           </div>

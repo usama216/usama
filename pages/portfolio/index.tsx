@@ -1,34 +1,45 @@
-import { useRouter } from "next/router";
 import Image from "next/image";
-import Head from "next/head";
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SectionTitle from "@/components/SectionTitle";
+import SeoHead from "@/components/SeoHead";
 import { projects } from "@/data/projects";
 import { motion } from "framer-motion";
+import {
+  breadcrumbJsonLd,
+  getSiteUrl,
+  projectListJsonLd,
+} from "@/lib/seo";
 
 export default function Portfolio() {
-  const router = useRouter();
-
-  const handleProjectClick = (id: number) => {
-    router.push(`/portfolio/${id}`);
-  };
+  const siteUrl = getSiteUrl();
 
   return (
     <>
-      <Head>
-        <title>Portfolio - Usama Jawad</title>
-        <meta name="description" content="Portfolio projects by Usama Jawad" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" href="/logo.png" />
-      </Head>
+      <SeoHead
+        title="Portfolio | Full Stack Projects by Usama Jawad"
+        description="Explore full stack web applications by Usama Jawad — React.js, Next.js, Node.js, Laravel, booking platforms, SaaS dashboards, and marketplace products."
+        path="/portfolio"
+        jsonLd={[
+          breadcrumbJsonLd(siteUrl, [
+            { name: "Home", path: "/" },
+            { name: "Portfolio", path: "/portfolio" },
+          ]),
+          projectListJsonLd(siteUrl),
+        ]}
+      />
       <main className="w-full min-h-screen font-bodyFont bg-bodyColor text-textLight">
         <Navbar />
         <section className="max-w-container mx-auto lgl:px-20 py-24">
-          <SectionTitle title="My Projects" titleNo="03" />
+          <SectionTitle title="My Projects" titleNo="04" />
+          <p className="text-textDark max-w-[720px] mt-6">
+            Selected full stack work spanning booking platforms, SaaS products,
+            marketplaces, and custom web applications.
+          </p>
           <div className="w-full flex flex-col items-center justify-center gap-28 mt-10">
             {projects.map((project, index) => (
-              <motion.div
+              <motion.article
                 key={project.id}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -37,25 +48,32 @@ export default function Portfolio() {
                   index % 2 !== 0 ? "xl:flex-row-reverse" : ""
                 } gap-6`}
               >
-                <div
-                  className="w-full xl:w-1/2 h-auto relative group cursor-pointer"
-                  onClick={() => handleProjectClick(project.id)}
+                <Link
+                  href={`/portfolio/${project.id}`}
+                  className="w-full xl:w-1/2 h-auto relative group"
                 >
                   <div>
                     <Image
                       className="w-full h-full object-contain"
                       src={project.image}
-                      alt={project.title}
+                      alt={`${project.title} — full stack project by Usama Jawad`}
                     />
                     <div className="absolute w-full h-full rounded-lg top-0 left-0 group-hover:bg-transparent duration-300"></div>
                   </div>
-                </div>
+                </Link>
                 <div className="w-full xl:w-1/2 flex flex-col gap-6 justify-between items-end text-right z-10">
                   <div>
                     <p className="font-titleFont text-textGreen text-sm tracking-wide">
                       Featured Project
                     </p>
-                    <h3 className="text-2xl font-bold">{project.title}</h3>
+                    <h2 className="text-2xl font-bold">
+                      <Link
+                        href={`/portfolio/${project.id}`}
+                        className="hover:text-textGreen duration-300"
+                      >
+                        {project.title}
+                      </Link>
+                    </h2>
                   </div>
                   <div className="text-sm md:text-base bg-[#112240] p-2 md:p-6 rounded-md text-justify">
                     <p>{project.description}</p>
@@ -66,7 +84,7 @@ export default function Portfolio() {
                     </ul>
                   </div>
                 </div>
-              </motion.div>
+              </motion.article>
             ))}
           </div>
         </section>
@@ -75,4 +93,3 @@ export default function Portfolio() {
     </>
   );
 }
-

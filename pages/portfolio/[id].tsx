@@ -1,25 +1,47 @@
 import { useState } from "react";
-import { useRouter } from "next/router";
 import Image from "next/image";
-import Head from "next/head";
+import type { GetStaticPaths, GetStaticProps } from "next";
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import SeoHead from "@/components/SeoHead";
 import { projects } from "@/data/projects";
 import { motion, AnimatePresence } from "framer-motion";
-import { TiArrowBack } from "react-icons/ti";
 import { RxOpenInNewWindow } from "react-icons/rx";
 import { TiArrowForward } from "react-icons/ti";
 import { MdClose } from "react-icons/md";
+import {
+  breadcrumbJsonLd,
+  creativeWorkJsonLd,
+  getSiteUrl,
+} from "@/lib/seo";
 
-export default function ProjectDetail() {
-  const router = useRouter();
-  const { id } = router.query;
+type Props = { projectId: number };
+
+export const getStaticPaths: GetStaticPaths = async () => ({
+  paths: projects.map((project) => ({
+    params: { id: String(project.id) },
+  })),
+  fallback: false,
+});
+
+export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
+  const projectId = Number(params?.id);
+  const exists = projects.some((project) => project.id === projectId);
+  if (!exists) {
+    return { notFound: true };
+  }
+  return { props: { projectId } };
+};
+
+export default function ProjectDetail({ projectId }: Props) {
+  const siteUrl = getSiteUrl();
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [imageLoadingStates, setImageLoadingStates] = useState<{
     [key: number]: boolean;
   }>({});
 
-  const project = projects.find((p) => p.id === Number(id));
+  const project = projects.find((p) => p.id === projectId);
 
   const handleImageLoad = (index: number) => {
     setImageLoadingStates((prev) => ({ ...prev, [index]: true }));
@@ -40,32 +62,41 @@ export default function ProjectDetail() {
   if (!project) {
     return (
       <>
-        <Head>
-          <title>Project Not Found - Usama Jawad</title>
-        </Head>
+        <SeoHead
+          title="Project Not Found | Usama Jawad"
+          description="This project page was not found."
+          path="/portfolio"
+          noIndex
+        />
         <main className="w-full min-h-screen font-bodyFont bg-bodyColor text-textLight flex items-center justify-center">
           <div className="text-center">
             <h1 className="text-4xl font-bold mb-4">Project Not Found</h1>
-            <button
-              onClick={() => router.push("/portfolio")}
-              className="text-textGreen hover:underline"
-            >
+            <Link href="/portfolio" className="text-textGreen hover:underline">
               Back to Portfolio
-            </button>
+            </Link>
           </div>
         </main>
       </>
     );
   }
 
+  const description = project.description.slice(0, 155);
+
   return (
     <>
-      <Head>
-        <title>{project.title} - Usama Jawad</title>
-        <meta name="description" content={project.description} />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" href="/logo.png" />
-      </Head>
+      <SeoHead
+        title={`${project.title} | Full Stack Project by Usama Jawad`}
+        description={description}
+        path={`/portfolio/${project.id}`}
+        jsonLd={[
+          breadcrumbJsonLd(siteUrl, [
+            { name: "Home", path: "/" },
+            { name: "Portfolio", path: "/portfolio" },
+            { name: project.title, path: `/portfolio/${project.id}` },
+          ]),
+          creativeWorkJsonLd(siteUrl, project),
+        ]}
+      />
       <main className="w-full min-h-screen font-bodyFont bg-bodyColor text-textLight">
         <Navbar />
         <div className="max-w-container mx-auto px-4 py-24">

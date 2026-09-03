@@ -24,7 +24,7 @@ const Banner = () => {
         >
           Usama Jawad
           <span className="text-textDark mt-2 lgl:mt-4 text-2xl lgl:text-3xl">
-            Full Stack Developer building scalable web applications
+            Full Stack Developer | React, Next.js, Node.js & NestJS
           </span>
         </motion.h1>
         <motion.p
@@ -39,7 +39,12 @@ const Banner = () => {
           PostgreSQL, MySQL, MongoDB, Redis, GraphQL, REST APIs, and cloud
           platforms like AWS, GCP, and Vercel.{" "}
         </motion.p>
-        <a href="https://github.com/usama216" target="_blank">
+        <a
+          href="https://github.com/usama216"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="View Usama Jawad GitHub projects"
+        >
           <motion.button
             initial={{ y: 10, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}

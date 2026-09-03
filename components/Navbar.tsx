@@ -23,24 +23,9 @@ const Navbar = () => {
     e.preventDefault();
     setShow(false);
     const href = e.currentTarget.href;
-    const targetId = href.replace(/.*\#/, "");
-    
-    // If we're not on home page and clicking on project link, navigate to home first
-    if (targetId === "project" && router.pathname !== "/") {
-      router.push("/#project").then(() => {
-        // Wait for page to load, then scroll to section
-        setTimeout(() => {
-          const elem = document.getElementById(targetId);
-          if (elem) {
-            elem.scrollIntoView({
-              behavior: "smooth",
-              block: "start",
-            });
-          }
-        }, 300);
-      });
-    } else {
-      // If on home page, just scroll
+    const targetId = href.split("#")[1] || "";
+
+    const scrollTo = () => {
       const elem = document.getElementById(targetId);
       if (elem) {
         elem.scrollIntoView({
@@ -48,9 +33,16 @@ const Navbar = () => {
           block: "start",
         });
       }
+    };
+
+    if (router.pathname !== "/") {
+      router.push(`/#${targetId}`).then(() => {
+        setTimeout(scrollTo, 300);
+      });
+    } else {
+      scrollTo();
     }
-    
-    // Update the class name of the clicked link
+
     const links = document.querySelectorAll(".nav-link");
     links.forEach((link) => {
       link.classList.remove("active");
@@ -74,7 +66,7 @@ const Navbar = () => {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.1 }}
           >
-            <Image className="w-14" src={logo} alt="logo" />
+            <Image className="w-14" src={logo} alt="Usama Jawad - Full Stack Developer" />
           </motion.div>
         </Link>
         {/* ============ Logo End here ============== */}
@@ -83,7 +75,7 @@ const Navbar = () => {
           <ul className="flex text-[13px] gap-7">
             <Link
               className="flex items-center gap-1 font-medium text-textDark hover:text-textGreen cursor-pointer duration-300 nav-link"
-              href="#home"
+              href="/#home"
               onClick={handleScroll}
             >
               <motion.li
@@ -97,7 +89,7 @@ const Navbar = () => {
 
             <Link
               className="flex items-center gap-1 font-medium text-textDark hover:text-textGreen cursor-pointer duration-300 nav-link"
-              href="#about"
+              href="/#about"
               onClick={handleScroll}
             >
               <motion.li
@@ -111,7 +103,20 @@ const Navbar = () => {
             </Link>
             <Link
               className="flex items-center gap-1 font-medium text-textDark hover:text-textGreen cursor-pointer duration-300 nav-link"
-              href="#experience"
+              href="/#services"
+              onClick={handleScroll}
+            >
+              <motion.li
+                initial={{ y: -10, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ duration: 0.1, delay: 0.15 }}
+              >
+                Services
+              </motion.li>
+            </Link>
+            <Link
+              className="flex items-center gap-1 font-medium text-textDark hover:text-textGreen cursor-pointer duration-300 nav-link"
+              href="/#experience"
               onClick={handleScroll}
             >
               <motion.li
@@ -125,7 +130,7 @@ const Navbar = () => {
             </Link>
             <Link
               className="flex items-center gap-1 font-medium text-textDark hover:text-textGreen cursor-pointer duration-300 nav-link"
-              href="#project"
+              href="/#project"
               onClick={handleScroll}
             >
               <motion.li
@@ -139,7 +144,7 @@ const Navbar = () => {
             </Link>
             <Link
               className="flex items-center gap-1 font-medium text-textDark hover:text-textGreen cursor-pointer duration-300 nav-link"
-              href="#contact"
+              href="/#contact"
               onClick={handleScroll}
             >
               <motion.li
@@ -197,7 +202,7 @@ const Navbar = () => {
                 <ul className="flex flex-col text-base gap-7">
                   <Link
                     className="flex items-center gap-1 font-medium text-textDark hover:text-textGreen cursor-pointer duration-300 nav-link"
-                    href="#home"
+                    href="/#home"
                     onClick={handleScroll}
                   >
                     <motion.li
@@ -211,7 +216,7 @@ const Navbar = () => {
 
                   <Link
                     className="flex items-center gap-1 font-medium text-textDark hover:text-textGreen cursor-pointer duration-300 nav-link"
-                    href="#about"
+                    href="/#about"
                     onClick={handleScroll}
                   >
                     <motion.li
@@ -219,13 +224,25 @@ const Navbar = () => {
                       animate={{ x: 0, opacity: 1 }}
                       transition={{ duration: 0.2, delay: 0.2, ease: "easeIn" }}
                     >
-                      {/* <span className="text-textGreen">01.</span> */}
                       About
                     </motion.li>
                   </Link>
                   <Link
                     className="flex items-center gap-1 font-medium text-textDark hover:text-textGreen cursor-pointer duration-300 nav-link"
-                    href="#experience"
+                    href="/#services"
+                    onClick={handleScroll}
+                  >
+                    <motion.li
+                      initial={{ x: 20, opacity: 0 }}
+                      animate={{ x: 0, opacity: 1 }}
+                      transition={{ duration: 0.2, delay: 0.25, ease: "easeIn" }}
+                    >
+                      Services
+                    </motion.li>
+                  </Link>
+                  <Link
+                    className="flex items-center gap-1 font-medium text-textDark hover:text-textGreen cursor-pointer duration-300 nav-link"
+                    href="/#experience"
                     onClick={handleScroll}
                   >
                     <motion.li
@@ -239,7 +256,7 @@ const Navbar = () => {
                   </Link>
                   <Link
                     className="flex items-center gap-1 font-medium text-textDark hover:text-textGreen cursor-pointer duration-300 nav-link"
-                    href="#project"
+                    href="/#project"
                     onClick={handleScroll}
                   >
                     <motion.li
@@ -253,7 +270,7 @@ const Navbar = () => {
                   </Link>
                   <Link
                     className="flex items-center gap-1 font-medium text-textDark hover:text-textGreen cursor-pointer duration-300 nav-link"
-                    href="#contact"
+                    href="/#contact"
                     onClick={handleScroll}
                   >
                     <motion.li
