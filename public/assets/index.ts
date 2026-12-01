@@ -17,9 +17,15 @@ import moodymoonhemp from "./images/moodymoonhemp.png";
 import khatribrothers from "./images/khatribrothers.png";
 import remcosol from "./images/remcosol.png";
 import twinlime from "./images/twinlime.png";
+import MarketszMain from "./images/marketsz/main.png";
+import SpendSailMain from "./images/spendsail/main.png";
+import MyDocUploadsMain from "./images/mydocuploads/main.png";
+import MMCMain from "./images/mmc/main.png";
+import KhidmatMain from "./images/khidmat/main.png";
+import MorFinanceMain from "./images/morfinance/main.png";
 
 
 
 
 
-export { logo, profileImg, amazonImg, cyberImg, noorShop, techprodev, FGS, FGSMain, AtoZMain, FlightMain, InfluencerMain, MPSMain, safari, safariMain, moodymoonhemp, khatribrothers, remcosol, twinlime, CGW };
+export { logo, profileImg, amazonImg, cyberImg, noorShop, techprodev, FGS, FGSMain, AtoZMain, FlightMain, InfluencerMain, MPSMain, safari, safariMain, moodymoonhemp, khatribrothers, remcosol, twinlime, CGW, MarketszMain, SpendSailMain, MyDocUploadsMain, MMCMain, KhidmatMain, MorFinanceMain };
