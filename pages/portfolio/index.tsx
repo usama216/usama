@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import SectionTitle from "@/components/SectionTitle";
 import SeoHead from "@/components/SeoHead";
 import { projects } from "@/data/projects";
+import { activeSkills } from "@/data/skills";
 import { motion } from "framer-motion";
 import {
   breadcrumbJsonLd,
@@ -18,8 +19,8 @@ export default function Portfolio() {
   return (
     <>
       <SeoHead
-        title="Portfolio | Full Stack Projects by Usama Jawad"
-        description="Explore full stack web applications by Usama Jawad — React.js, Next.js, Node.js, Laravel, booking platforms, SaaS dashboards, and marketplace products."
+        title="Portfolio – Full Stack Projects & Case Studies | Usama Jawad"
+        description="Full stack projects by Usama Jawad: SaaS products, logistics and booking platforms, AI and Web3 apps built with Next.js, React, Laravel, Node.js and FastAPI."
         path="/portfolio"
         jsonLd={[
           breadcrumbJsonLd(siteUrl, [
@@ -33,10 +34,23 @@ export default function Portfolio() {
         <Navbar />
         <section className="max-w-container mx-auto lgl:px-20 py-24">
           <SectionTitle title="My Projects" titleNo="04" />
+          <h1 className="sr-only">Full stack projects by Usama Jawad</h1>
           <p className="text-textDark max-w-[720px] mt-6">
-            Selected full stack work spanning booking platforms, SaaS products,
-            marketplaces, and custom web applications.
+            Selected full stack work spanning SaaS products, logistics and
+            booking platforms, marketplaces, AI and Web3 applications.
           </p>
+          <nav aria-label="Browse projects by technology" className="mt-6 flex flex-wrap gap-2">
+            <span className="text-sm text-textDark mr-2 self-center">Browse by technology:</span>
+            {activeSkills().map((s) => (
+              <Link
+                key={s.slug}
+                href={`/skills/${s.slug}`}
+                className="px-3 py-1 text-sm rounded-md border border-textDark/30 text-textDark hover:border-textGreen hover:text-textGreen transition-colors"
+              >
+                {s.name}
+              </Link>
+            ))}
+          </nav>
           <div className="w-full flex flex-col items-center justify-center gap-28 mt-10">
             {projects.map((project, index) => (
               <motion.article
@@ -49,7 +63,7 @@ export default function Portfolio() {
                 } gap-6`}
               >
                 <Link
-                  href={`/portfolio/${project.id}`}
+                  href={`/portfolio/${project.slug}`}
                   className="w-full xl:w-1/2 h-auto relative group"
                 >
                   <div>
@@ -68,7 +82,7 @@ export default function Portfolio() {
                     </p>
                     <h2 className="text-2xl font-bold">
                       <Link
-                        href={`/portfolio/${project.id}`}
+                        href={`/portfolio/${project.slug}`}
                         className="hover:text-textGreen duration-300"
                       >
                         {project.title}

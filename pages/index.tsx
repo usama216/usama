@@ -16,6 +16,7 @@ import {
   faqJsonLd,
   getSiteUrl,
   personJsonLd,
+  profilePageJsonLd,
   professionalServiceJsonLd,
   websiteJsonLd,
 } from "@/lib/seo";
@@ -45,6 +46,7 @@ export default function Home() {
         path="/"
         type="profile"
         jsonLd={[
+          profilePageJsonLd(siteUrl),
           personJsonLd(siteUrl),
           websiteJsonLd(siteUrl),
           professionalServiceJsonLd(siteUrl),

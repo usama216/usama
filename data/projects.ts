@@ -26,8 +26,13 @@ import {
 
 export interface Project {
   id: number;
+  slug: string; // URL segment: /portfolio/<slug>
   title: string;
   description: string;
+  seoTitle?: string; // <title> for the project page (~50-60 chars)
+  seoDescription?: string; // meta description (~140-160 chars)
+  keywords?: string[]; // extra search phrases for this project
+  category?: string; // e.g. "SaaS", "Logistics Platform"
   image: any;
   link: string;
   technologies: string[];
@@ -43,6 +48,12 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: 12,
+    slug: "marketsz",
+    category: "Logistics Platform",
+    seoTitle: "Marketsz – USA Package Forwarding Platform (Laravel)",
+    seoDescription:
+      "Case study: Marketsz, a USA package forwarding and freight platform with shipping calculator, consolidation, wallet and mobile apps, built with Laravel.",
+    keywords: ["package forwarding software", "shipping calculator development", "logistics platform developer", "Laravel developer"],
     title: "Marketsz – USA Package Forwarding",
     description:
       "Developed Marketsz, a worldwide package forwarding platform that gives every customer a tax-free USA shipping address. Customers shop any US store, see a photo of each package, consolidate orders and ship by air (DHL, FedEx, UPS) or sea freight, with a live shipping cost calculator, wallet payments and companion iOS/Android apps.",
@@ -105,6 +116,12 @@ export const projects: Project[] = [
   },
   {
     id: 13,
+    slug: "spendsail",
+    category: "B2B SaaS",
+    seoTitle: "SpendSail – Expense & Travel Management SaaS (Next.js)",
+    seoDescription:
+      "Case study: SpendSail, an enterprise expense and travel management SaaS with AI receipts, approvals and ERP sync, built with Next.js by Usama Jawad.",
+    keywords: ["expense management software", "Next.js SaaS developer", "ERP integration developer", "fintech SaaS"],
     title: "SpendSail – Expense & Travel Management SaaS",
     description:
       "Developed SpendSail, an enterprise expense and travel management SaaS built with Next.js. It covers AI receipt capture, a policy engine, multi-level approval workflows, ERP sync (Business Central, SAP, NetSuite), corporate card matching and real-time spend analytics for finance teams.",
@@ -168,6 +185,12 @@ export const projects: Project[] = [
   },
   {
     id: 14,
+    slug: "mydocuploads",
+    category: "B2B SaaS",
+    seoTitle: "MyDocUploads – Secure Client Document Workflow SaaS",
+    seoDescription:
+      "Case study: MyDocUploads, a secure client-document SaaS with file requests, approvals, expiring passwords, intake forms and e-signatures.",
+    keywords: ["client portal software", "secure document collection", "SaaS website developer"],
     title: "MyDocUploads – Secure Client Document Workflow",
     description:
       "Developed MyDocUploads, a secure client-document SaaS. Every client gets one workspace for file requests, comments and approvals on files, expiring password drops (Secure Drop), intake forms (Flow) and PDF e-signatures (Sign). Clients never need an account, and the product is built for MSPs, healthcare, legal, accounting and agencies.",
@@ -228,6 +251,12 @@ export const projects: Project[] = [
   },
   {
     id: 15,
+    slug: "mymarketingcompanion",
+    category: "AI SaaS",
+    seoTitle: "MyMarketingCompanion – AI Content Generation SaaS",
+    seoDescription:
+      "Case study: MyMarketingCompanion, an AI marketing content SaaS with 75+ templates, AI images, voiceovers and credit billing, built with Laravel.",
+    keywords: ["AI SaaS developer", "OpenAI integration developer", "AI content generator platform", "Laravel developer"],
     title: "MyMarketingCompanion – AI Content Platform",
     description:
       "Developed MyMarketingCompanion, an AI marketing content platform for non-AI experts. It includes 75+ AI writing templates, AI chat assistants, AI image generation, voiceovers with 540+ neural voices, speech-to-text, an AI code writer, content in 54+ languages, subscription and credit billing, and multi-brand workspaces.",
@@ -290,6 +319,12 @@ export const projects: Project[] = [
   },
   {
     id: 16,
+    slug: "khidmat-home-care",
+    category: "Healthcare Marketplace",
+    seoTitle: "Khidmat Home Care – Home Physiotherapy Platform (Next.js + FastAPI)",
+    seoDescription:
+      "Case study: Khidmat Home Care, a bilingual English/Urdu home physiotherapy booking platform in Lahore built with Next.js, FastAPI and PostgreSQL.",
+    keywords: ["healthcare booking platform", "Next.js FastAPI developer", "home physiotherapy Lahore", "Urdu RTL website"],
     title: "Khidmat Home Care – Home Physiotherapy",
     description:
       "Built Khidmat Home Care, a home physiotherapy booking platform for Lahore. Verified physiotherapists, transparent pricing, female physio on request and WhatsApp booking. Bilingual English/Urdu (RTL) Next.js frontend with a FastAPI + PostgreSQL backend, physiotherapist directory with slot booking, and admin dashboard.",
@@ -353,6 +388,12 @@ export const projects: Project[] = [
   },
   {
     id: 17,
+    slug: "mor-finance-developer-academy",
+    category: "Web3 / EdTech",
+    seoTitle: "MOR Developer Academy – Multi-Chain Web3 Learning Platform",
+    seoDescription:
+      "Case study: MOR Developer Academy, a Web3 education platform with a multi-chain smart contract IDE, AI DApp builder and on-chain certificates.",
+    keywords: ["Web3 developer", "smart contract IDE", "blockchain education platform", "React FastAPI developer"],
     title: "MOR Finance Developer Academy – Web3",
     description:
       "Developed MOR Developer Academy (morfinance.ai), a multi-chain Web3 education platform. It includes a browser sandbox IDE for Solidity, Rust, Cairo, Move and ink!, an AI DApp Builder, AI mentors, hackathons, a careers portal, a mainnet leaderboard and on-chain certificates across Ethereum, Arbitrum, Base, Optimism, Solana, Starknet, Aptos and Polkadot.",
@@ -417,6 +458,12 @@ export const projects: Project[] = [
   },
   {
     id: 1,
+    slug: "book-dubai-safari",
+    category: "Travel Booking Platform",
+    seoTitle: "Book Dubai Safari – React & Laravel Booking Platform",
+    seoDescription:
+      "Case study: Book Dubai Safari, a desert safari booking platform built by Usama Jawad with React.js, Laravel, Redux and Stripe payments.",
+    keywords: ["tour booking website developer", "React Laravel booking platform", "Stripe booking integration"],
     title: "Book Dubai Safari",
     description:
       "Developed Book Dubai Safari, a web platform for booking safari trips in Dubai using React.js (frontend) and Laravel (backend). Integrated Stripe for secure online payments and implemented a seamless booking experience. Optimized performance and user experience with efficient state management and API handling.",
@@ -473,6 +520,12 @@ export const projects: Project[] = [
   },
   {
     id: 7,
+    slug: "fgs-portal",
+    category: "Internal Management System",
+    seoTitle: "FGS Portal – Role-Based Company Management System",
+    seoDescription:
+      "Case study: FGS Portal, a Next.js + Laravel management system with 4 role-based dashboards for admins, investors, employees and brokers, by Usama Jawad.",
+    keywords: ["role based access control dashboard", "Next.js Laravel admin portal", "inventory and task management system"],
     title: "First Group Services (FGS) Portal",
     description:
       "Developed First Group Services (FGS) Portal, an internal company management system with 4 role-based access levels: Admin manages employees, tasks, and inventory; Investors invest in products; Employees update task statuses; Brokers handle shipments through bidding with real-time location tracking. Admin calculates profit percentages and manages manual transfers. Built with Next.js, Laravel, MySQL, RTK Query, and Redux.",
@@ -541,6 +594,12 @@ export const projects: Project[] = [
   },
   {
     id: 8,
+    slug: "atoz-car-parts-uk",
+    category: "Ecommerce",
+    seoTitle: "AtoZ Car Parts UK – Laravel Ecommerce Store",
+    seoDescription:
+      "Case study: AtoZ Car Parts, a UK car parts ecommerce store built with Laravel, Blade, PHP and MySQL by full stack developer Usama Jawad.",
+    keywords: ["Laravel ecommerce developer", "car parts ecommerce website", "PHP MySQL online store"],
     title: "AtoZ Car Parts for UK",
     description:
       "Developed AtoZ Car Parts, an e-commerce platform for car parts and accessories in the UK market. Built with Laravel Blade templates and PHP for server-side rendering, providing a fast and efficient shopping experience. Integrated MySQL database for managing extensive product catalogs and customer data.",
@@ -591,6 +650,12 @@ export const projects: Project[] = [
   },
   {
     id: 6,
+    slug: "cgw-abrasives",
+    category: "Corporate Website",
+    seoTitle: "CGW Abrasives – React & Tailwind Company Website",
+    seoDescription:
+      "Case study: CGW Abrasives, a product-catalogue website for a US abrasives company built with React.js, Tailwind CSS, Redux Toolkit and ASP.NET.",
+    keywords: ["React corporate website", "product catalogue website", "React Tailwind developer"],
     title: "CGW Abrasive",
     description:
       "Developed CGW Abrasive, a professional website for a US-based abrasives company using React.js and Tailwind CSS. Built with modern technologies including Redux Toolkit for state management and ASP.NET backend. Created a seamless user experience with optimized performance and clean, maintainable code.",
@@ -644,6 +709,12 @@ export const projects: Project[] = [
   },
   {
     id: 9,
+    slug: "flight-booking-book-air-ticket",
+    category: "Travel Booking Platform",
+    seoTitle: "Book Air Ticket – Next.js Flight Booking Platform",
+    seoDescription:
+      "Case study: Book Air Ticket (bookairticket.pk), a flight search and booking platform built with Next.js, Laravel, RTK Query and MySQL by Usama Jawad.",
+    keywords: ["flight booking website developer", "Next.js Laravel travel portal", "airline ticket booking system"],
     title: "Flight Booking (Book Air Ticket)",
     description:
       "Developed Book Air Ticket, a comprehensive flight booking platform using Next.js and Laravel. Integrated RTK Query for efficient data fetching and state management. Built with Bootstrap for responsive design and MySQL for robust data management. Provides users with an intuitive interface to search, compare, and book flights seamlessly.",
@@ -699,6 +770,12 @@ export const projects: Project[] = [
   },
   {
     id: 10,
+    slug: "million-dollar-influencer",
+    category: "Marketplace",
+    seoTitle: "Million Dollar Influencer – Influencer Marketing Platform",
+    seoDescription:
+      "Case study: Million Dollar Influencer, an influencer–brand campaign marketplace built with React, Node.js, Express, Stripe and PayPal by Usama Jawad.",
+    keywords: ["influencer marketplace developer", "MERN stack marketplace", "Stripe PayPal integration"],
     title: "Million Dollars Influencer",
     description:
       "Developed Million Dollars Influencer, a platform connecting influencers with brands and managing campaigns. Built with React.js and Tailwind CSS for a modern UI, Node.js and Express.js for the backend, and integrated Stripe and PayPal for payment processing. Features Redux Toolkit for efficient state management.",
@@ -758,6 +835,12 @@ export const projects: Project[] = [
   },
   {
     id: 11,
+    slug: "my-productive-space",
+    category: "SaaS / IoT",
+    seoTitle: "My Productive Space – Coworking Booking SaaS with IoT Locks",
+    seoDescription:
+      "Case study: My Productive Space, a coworking booking SaaS with Next.js, Supabase, HitPay payments and Tuya smart door-lock integration, by Usama Jawad.",
+    keywords: ["coworking booking system", "Next.js Supabase SaaS", "Tuya IoT integration"],
     title: "MPS (My Productive Space)",
     description:
       "Developed My Productive Space (MPS), a smart workspace management platform using Next.js and Tailwind CSS. Integrated Supabase for database and authentication, Next Auth for secure login, HitPay for payments, and Tuya door lock integration for smart access control. Features RTK Query for efficient data management.",
@@ -821,6 +904,12 @@ export const projects: Project[] = [
   },
   {
     id: 4,
+    slug: "tech-pro-dev",
+    category: "Corporate Website",
+    seoTitle: "Tech Pro Dev – React Company Website",
+    seoDescription:
+      "Case study: Tech Pro Dev, a responsive, SEO-optimized software company website built with React.js and Material UI by Usama Jawad.",
+    keywords: ["React company website", "Material UI website", "agency website developer"],
     title: "Tech Pro Dev",
     description:
       "Developed Tech Pro Dev, a professional company website showcasing services and expertise using React.js. Designed a responsive and modern UI for an engaging user experience. Optimized performance, SEO, and backend functionality for seamless navigation and lead generation.",

@@ -21,7 +21,9 @@ export const SITE = {
     "Usama Jawad is a Full Stack Developer with 5 years of experience building scalable web applications. Hire for React.js, Next.js, Vue.js, Angular, Node.js, NestJS, FastAPI, PHP, PostgreSQL, MongoDB, AWS, GCP, and Vercel.",
   keywords:
     "Usama Jawad, Full Stack Developer, Full Stack Engineer, hire full stack developer, React.js developer, Next.js developer, Node.js developer, NestJS, Vue.js, Angular, FastAPI, PHP, WordPress, PostgreSQL, MongoDB, GraphQL, REST APIs, AWS, GCP, Vercel, web application development, SaaS developer, MERN stack",
-  ogImage: "/assets/images/profile.png",
+  ogImage: "/og-image.png",
+  profileImage: "/assets/images/profile.png",
+  alternateNames: ["Usama", "usamajawad", "Usama Jawad Developer"],
   twitter: "",
 };
 
@@ -86,13 +88,38 @@ export const SERVICES = [
   "Cloud Deployment on AWS, GCP and Vercel",
 ];
 
+export const personId = (siteUrl: string) => `${siteUrl}/#person`;
+export const websiteId = (siteUrl: string) => `${siteUrl}/#website`;
+
+/** Shortens text to a meta-description length without cutting a word. */
+export function truncate(text: string, max = 158): string {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  return cut.slice(0, cut.lastIndexOf(" ")).replace(/[,.;:\s]+$/, "") + "…";
+}
+
+/** Home page: tells search engines this site is Usama Jawad's own profile. */
+export function profilePageJsonLd(siteUrl: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url: siteUrl,
+    name: SITE.defaultTitle,
+    isPartOf: { "@id": websiteId(siteUrl) },
+    mainEntity: { "@id": personId(siteUrl) },
+  };
+}
+
 export function personJsonLd(siteUrl: string) {
   return {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": personId(siteUrl),
     name: SITE.name,
+    alternateName: SITE.alternateNames,
     url: siteUrl,
-    image: `${siteUrl}${SITE.ogImage}`,
+    image: `${siteUrl}${SITE.profileImage}`,
+    description: SITE.defaultDescription,
     jobTitle: SITE.jobTitle,
     email: SITE.email,
     address: {
@@ -112,14 +139,13 @@ export function websiteJsonLd(siteUrl: string) {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: `${SITE.name} | ${SITE.jobTitle}`,
+    "@id": websiteId(siteUrl),
+    name: SITE.name,
+    alternateName: `${SITE.name} | ${SITE.jobTitle}`,
     url: siteUrl,
     description: SITE.defaultDescription,
     inLanguage: "en",
-    publisher: {
-      "@type": "Person",
-      name: SITE.name,
-    },
+    publisher: { "@id": personId(siteUrl) },
   };
 }
 
@@ -133,10 +159,7 @@ export function professionalServiceJsonLd(siteUrl: string) {
     description: SITE.defaultDescription,
     areaServed: "Worldwide",
     email: SITE.email,
-    founder: {
-      "@type": "Person",
-      name: SITE.name,
-    },
+    founder: { "@id": personId(siteUrl) },
     serviceType: SERVICES,
   };
 }
@@ -198,7 +221,7 @@ export function projectListJsonLd(siteUrl: string) {
     itemListElement: projects.map((project, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      url: `${siteUrl}/portfolio/${project.id}`,
+      url: `${siteUrl}/portfolio/${project.slug}`,
       name: project.title,
     })),
   };
@@ -207,22 +230,67 @@ export function projectListJsonLd(siteUrl: string) {
 export function creativeWorkJsonLd(
   siteUrl: string,
   project: {
-    id: number;
+    slug: string;
     title: string;
     description: string;
     technologies: string[];
+    link: string;
+    category?: string;
+    keywords?: string[];
+    image?: { src: string };
+    images?: string[];
   }
 ) {
+  const pageUrl = `${siteUrl}/portfolio/${project.slug}`;
+  const images = [
+    project.image?.src,
+    ...(project.images || []),
+  ]
+    .filter(Boolean)
+    .map((src) => (src!.startsWith("http") ? src : `${siteUrl}${src}`));
   return {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
+    "@id": `${pageUrl}#project`,
     name: project.title,
     description: project.description,
-    url: `${siteUrl}/portfolio/${project.id}`,
-    author: {
-      "@type": "Person",
-      name: SITE.name,
+    url: pageUrl,
+    ...(project.link && project.link !== "#" ? { sameAs: project.link } : {}),
+    ...(images.length ? { image: images } : {}),
+    ...(project.category ? { genre: project.category } : {}),
+    author: { "@id": personId(siteUrl), "@type": "Person", name: SITE.name },
+    creator: { "@id": personId(siteUrl) },
+    keywords: [...project.technologies, ...(project.keywords || [])].join(", "),
+    about: project.technologies.map((t) => ({ "@type": "Thing", name: t })),
+    isPartOf: { "@id": websiteId(siteUrl) },
+  };
+}
+
+/** /skills/<slug>: a collection of projects that use one technology. */
+export function skillPageJsonLd(
+  siteUrl: string,
+  skill: { slug: string; name: string; seoTitle: string; seoDescription: string },
+  items: { slug: string; title: string }[]
+) {
+  const url = `${siteUrl}/skills/${skill.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": url,
+    url,
+    name: skill.seoTitle,
+    description: skill.seoDescription,
+    about: { "@type": "Thing", name: skill.name },
+    author: { "@id": personId(siteUrl) },
+    isPartOf: { "@id": websiteId(siteUrl) },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: items.map((p, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        url: `${siteUrl}/portfolio/${p.slug}`,
+        name: p.title,
+      })),
     },
-    keywords: project.technologies.join(", "),
   };
 }

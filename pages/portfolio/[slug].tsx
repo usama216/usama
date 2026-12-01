@@ -6,6 +6,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SeoHead from "@/components/SeoHead";
 import { projects } from "@/data/projects";
+import { skillForTechnology } from "@/data/skills";
 import { motion, AnimatePresence } from "framer-motion";
 import { RxOpenInNewWindow } from "react-icons/rx";
 import { TiArrowForward } from "react-icons/ti";
@@ -14,34 +15,42 @@ import {
   breadcrumbJsonLd,
   creativeWorkJsonLd,
   getSiteUrl,
+  truncate,
 } from "@/lib/seo";
 
-type Props = { projectId: number };
+type Props = { slug: string };
 
 export const getStaticPaths: GetStaticPaths = async () => ({
-  paths: projects.map((project) => ({
-    params: { id: String(project.id) },
-  })),
-  fallback: false,
+  paths: projects.map((project) => ({ params: { slug: project.slug } })),
+  // Old numeric URLs (/portfolio/12) are resolved on demand and redirected.
+  fallback: "blocking",
 });
 
 export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
-  const projectId = Number(params?.id);
-  const exists = projects.some((project) => project.id === projectId);
-  if (!exists) {
-    return { notFound: true };
+  const param = String(params?.slug ?? "");
+  if (projects.some((project) => project.slug === param)) {
+    return { props: { slug: param } };
   }
-  return { props: { projectId } };
+  // Legacy URL: /portfolio/<id> → 308 to /portfolio/<slug>
+  const legacy = /^\d+$/.test(param)
+    ? projects.find((project) => project.id === Number(param))
+    : undefined;
+  if (legacy) {
+    return {
+      redirect: { destination: `/portfolio/${legacy.slug}`, permanent: true },
+    };
+  }
+  return { notFound: true };
 };
 
-export default function ProjectDetail({ projectId }: Props) {
+export default function ProjectDetail({ slug }: Props) {
   const siteUrl = getSiteUrl();
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [imageLoadingStates, setImageLoadingStates] = useState<{
     [key: number]: boolean;
   }>({});
 
-  const project = projects.find((p) => p.id === projectId);
+  const project = projects.find((p) => p.slug === slug);
 
   const handleImageLoad = (index: number) => {
     setImageLoadingStates((prev) => ({ ...prev, [index]: true }));
@@ -80,19 +89,41 @@ export default function ProjectDetail({ projectId }: Props) {
     );
   }
 
-  const description = project.description.slice(0, 155);
+  const description = project.seoDescription || truncate(project.description);
+  const pagePath = `/portfolio/${project.slug}`;
+  const related = projects
+    .filter((p) => p.slug !== project.slug)
+    .map((p) => ({
+      p,
+      score: p.technologies.filter((t) => project.technologies.includes(t)).length,
+    }))
+    .filter((r) => r.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3)
+    .map((r) => r.p);
 
   return (
     <>
       <SeoHead
-        title={`${project.title} | Full Stack Project by Usama Jawad`}
+        title={project.seoTitle || `${project.title} | Usama Jawad`}
         description={description}
-        path={`/portfolio/${project.id}`}
+        path={pagePath}
+        type="article"
+        image={project.image?.src}
+        imageWidth={project.image?.width}
+        imageHeight={project.image?.height}
+        imageAlt={`${project.title} – homepage screenshot`}
+        keywords={[
+          project.title,
+          ...(project.keywords || []),
+          ...project.technologies,
+          `${project.title} case study`,
+        ]}
         jsonLd={[
           breadcrumbJsonLd(siteUrl, [
             { name: "Home", path: "/" },
             { name: "Portfolio", path: "/portfolio" },
-            { name: project.title, path: `/portfolio/${project.id}` },
+            { name: project.title, path: pagePath },
           ]),
           creativeWorkJsonLd(siteUrl, project),
         ]}
@@ -136,14 +167,25 @@ export default function ProjectDetail({ projectId }: Props) {
                 Technologies Used
               </h3>
               <div className="flex flex-wrap gap-3">
-                {project.technologies.map((tech, i) => (
-                  <span
-                    key={i}
-                    className="px-4 py-2 bg-[#112240] rounded-md text-sm border border-textDark/20"
-                  >
-                    {tech}
-                  </span>
-                ))}
+                {project.technologies.map((tech, i) => {
+                  const skill = skillForTechnology(tech);
+                  const cls =
+                    "px-4 py-2 bg-[#112240] rounded-md text-sm border border-textDark/20";
+                  return skill ? (
+                    <Link
+                      key={i}
+                      href={`/skills/${skill.slug}`}
+                      title={`More ${skill.name} projects by Usama Jawad`}
+                      className={`${cls} hover:border-textGreen hover:text-textGreen transition-colors`}
+                    >
+                      {tech}
+                    </Link>
+                  ) : (
+                    <span key={i} className={cls}>
+                      {tech}
+                    </span>
+                  );
+                })}
               </div>
             </div>
 
@@ -405,6 +447,42 @@ export default function ProjectDetail({ projectId }: Props) {
             </motion.div>
           )}
 
+          {/* Related projects (internal linking) */}
+          {related.length > 0 && (
+            <section className="mt-16">
+              <h2 className="text-2xl font-bold mb-6 text-textGreen">
+                Related Projects
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {related.map((p) => (
+                  <Link
+                    key={p.slug}
+                    href={`/portfolio/${p.slug}`}
+                    className="group bg-[#112240] rounded-lg overflow-hidden border border-textDark/10 hover:border-textGreen/60 transition-colors"
+                  >
+                    <div className="relative w-full aspect-[16/10] overflow-hidden">
+                      <Image
+                        src={p.image}
+                        alt={`${p.title} by Usama Jawad`}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                      />
+                    </div>
+                    <div className="p-4">
+                      {p.category && (
+                        <p className="text-xs text-textGreen mb-1">{p.category}</p>
+                      )}
+                      <h3 className="font-semibold group-hover:text-textGreen transition-colors">
+                        {p.title}
+                      </h3>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
+
           {/* Image Modal */}
           <AnimatePresence>
             {selectedImage && (
@@ -431,7 +509,7 @@ export default function ProjectDetail({ projectId }: Props) {
                   <div className="relative w-full h-full">
                     <Image
                       src={selectedImage}
-                      alt="Project screenshot"
+                      alt={`${project.title} screenshot (enlarged)`}
                       fill
                       className="object-contain"
                     />

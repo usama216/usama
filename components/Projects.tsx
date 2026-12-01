@@ -18,7 +18,7 @@ const Projects = () => {
             } gap-6`}
           >
             <Link
-              href={`/portfolio/${project.id}`}
+              href={`/portfolio/${project.slug}`}
               className="w-full xl:w-1/2 h-auto relative group"
             >
               <div>
@@ -37,7 +37,7 @@ const Projects = () => {
                 </p>
                 <h3 className="text-2xl font-bold">
                   <Link
-                    href={`/portfolio/${project.id}`}
+                    href={`/portfolio/${project.slug}`}
                     className="hover:text-textGreen duration-300"
                   >
                     {project.title}
