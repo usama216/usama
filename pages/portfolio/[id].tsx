@@ -157,15 +157,62 @@ export default function ProjectDetail({ projectId }: Props) {
             transition={{ duration: 0.5 }}
             className="mb-12"
           >
-            <div className="relative w-full h-[400px] md:h-[500px] rounded-lg overflow-hidden">
+            {/* Browser-window frame so the full screenshot is shown uncropped */}
+            <div className="rounded-xl overflow-hidden border border-textDark/20 bg-[#112240] shadow-2xl shadow-black/40">
+              <div className="flex items-center gap-3 px-4 py-3 bg-[#0d1b33] border-b border-textDark/20">
+                <div className="flex gap-1.5 flex-shrink-0">
+                  <span className="w-3 h-3 rounded-full bg-[#ff5f57]" />
+                  <span className="w-3 h-3 rounded-full bg-[#febc2e]" />
+                  <span className="w-3 h-3 rounded-full bg-[#28c840]" />
+                </div>
+                {project.link && project.link !== "#" && (
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 min-w-0 truncate text-center text-xs md:text-sm text-textDark bg-bodyColor/60 rounded-md px-3 py-1 hover:text-textGreen transition-colors"
+                  >
+                    {project.link.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+                  </a>
+                )}
+              </div>
               <Image
                 src={project.image}
-                alt={project.title}
-                fill
-                className="object-cover"
+                alt={`${project.title} homepage hero section`}
+                priority
+                quality={90}
+                sizes="(max-width: 1280px) 100vw, 1200px"
+                className="w-full h-auto block"
               />
             </div>
           </motion.div>
+
+          {/* Highlights */}
+          {project.highlights && project.highlights.length > 0 && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="mb-12"
+            >
+              <h3 className="text-2xl font-semibold mb-4 text-textGreen">
+                Project Highlights
+              </h3>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                {project.highlights.map((h, i) => (
+                  <div
+                    key={i}
+                    className="bg-[#112240] p-5 rounded-lg border border-textDark/10"
+                  >
+                    <p className="text-2xl md:text-3xl font-bold text-textGreen">
+                      {h.value}
+                    </p>
+                    <p className="text-sm text-textDark mt-1">{h.label}</p>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          )}
 
           {/* Project Info */}
           <motion.div
@@ -313,7 +360,7 @@ export default function ProjectDetail({ projectId }: Props) {
                 {project.images.map((img, index) => (
                   <div
                     key={index}
-                    className="relative w-full h-[300px] rounded-lg overflow-hidden group bg-[#112240] cursor-pointer"
+                    className="relative w-full aspect-[16/10] rounded-lg overflow-hidden group bg-[#112240] cursor-pointer"
                     onClick={() => {
                       if (imageLoadingStates[index]) {
                         openImageModal(img);

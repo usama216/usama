@@ -37,6 +37,7 @@ export interface Project {
   challenges?: string[]; // Challenges faced
   solutions?: string[]; // Solutions implemented
   role?: string; // Your role in the project
+  highlights?: { value: string; label: string }[]; // Key stats shown under the hero image
 }
 
 export const projects: Project[] = [
@@ -93,6 +94,12 @@ export const projects: Project[] = [
       "Modelled packages, consolidations and shipments as separate stages with status timelines",
       "Used Tailwind CSS for a responsive UI with dedicated SEO titles and meta for every page",
       "Added a wallet ledger so every top-up and shipment payment has an invoice",
+    ],
+    highlights: [
+      { value: "200+", label: "Destination countries" },
+      { value: "2–4 days", label: "Air freight (DHL, FedEx, UPS)" },
+      { value: "30 days", label: "Free package storage" },
+      { value: "Web + iOS + Android", label: "Platforms on one backend" },
     ],
     role: "Full Stack Developer - Worked on the Laravel backend, customer dashboard, shipping calculator, wallet and payment flows, and the Tailwind CSS marketing pages.",
   },
@@ -151,6 +158,12 @@ export const projects: Project[] = [
       "Documented integrations (ERP, IdP, card feeds, API) with clear data-flow diagrams",
       "Added consent-based cookie management and analytics",
     ],
+    highlights: [
+      { value: "4-step", label: "Capture → Approve → Sync → Analyze" },
+      { value: "3 ERPs", label: "Business Central, SAP, NetSuite" },
+      { value: "SAML / OIDC", label: "Enterprise SSO + SCIM" },
+      { value: "$9.99", label: "Starting price per user / month" },
+    ],
     role: "Full Stack Developer - Built the Next.js application and marketing site, product pages, pricing, integrations, and demo/trial request flows.",
   },
   {
@@ -204,6 +217,12 @@ export const projects: Project[] = [
       "Created an industry × job matrix and dedicated pages for each industry",
       "Built a searchable intake-template library for the Flow module",
       "Added a dedicated security section and FAQs to answer compliance questions",
+    ],
+    highlights: [
+      { value: "5", label: "Modules in one client workspace" },
+      { value: "6", label: "Industries with dedicated pages" },
+      { value: "0", label: "Accounts needed by clients" },
+      { value: "HIPAA", label: "BAA available on request" },
     ],
     role: "Web Developer - Built the marketing website and product, solution, template and pricing pages, and connected them to the MyDocUploads app sign-up and trial flow.",
   },
@@ -260,6 +279,12 @@ export const projects: Project[] = [
       "Abstracted the AI providers behind service classes so models can be swapped",
       "Built template-driven forms that turn simple inputs into well-structured prompts",
       "Added landing and solution pages with clear 3-step onboarding and free sign-up",
+    ],
+    highlights: [
+      { value: "75+", label: "AI writing templates" },
+      { value: "54+", label: "Content languages" },
+      { value: "540+", label: "AI neural voices" },
+      { value: "12K+", label: "Customers" },
     ],
     role: "Full Stack Developer - Worked on the Laravel application, AI tool integrations, subscription and credit billing, and the marketing and solution pages.",
   },
@@ -318,6 +343,12 @@ export const projects: Project[] = [
       "Used async SQLAlchemy 2 + PostgreSQL with health/readiness endpoints for production",
       "Integrated the WhatsApp Cloud API for booking confirmations and session updates",
     ],
+    highlights: [
+      { value: "EN + اردو", label: "Bilingual with full RTL" },
+      { value: "6", label: "Treatment services" },
+      { value: "18", label: "Lahore areas covered" },
+      { value: "90%", label: "Session fee kept by physio" },
+    ],
     role: "Full Stack Developer - Designed and built the product end to end: the Next.js bilingual frontend, the FastAPI/PostgreSQL backend, WhatsApp integration, the admin dashboard and deployment.",
   },
   {
@@ -375,6 +406,12 @@ export const projects: Project[] = [
       "Added a telemetry service that verifies contracts on each network's explorer",
       "Created a persistent sidebar app shell for the academy, sandbox, builder, careers and leaderboard",
       "Used GitHub OAuth for one-click cohort onboarding",
+    ],
+    highlights: [
+      { value: "9", label: "Blockchain ecosystems" },
+      { value: "5", label: "Smart contract languages" },
+      { value: "7", label: "Curriculum levels" },
+      { value: "2", label: "AI mentors (OpenClaw & Hermes)" },
     ],
     role: "Full Stack Developer - Worked on the React/TypeScript frontend (sandbox IDE, AI DApp Builder, dashboards) and the FastAPI backend services for compilation, AI mentorship and deployment telemetry.",
   },
